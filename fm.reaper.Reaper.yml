@@ -26,16 +26,20 @@ add-extensions:
 
 modules:
   - name: libxml2
+    # Pinned to 2.13.x: REAPER/ReaPack expect the pre-2.14 SONAME libxml2.so.2
+    # (libxml2 2.14+ bumped it to libxml2.so.16). See issue #122.
     config-opts:
       - --without-python
     sources:
       - type: archive
-        url: https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz
-        sha256: 98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821
+        url: https://download.gnome.org/sources/libxml2/2.13/libxml2-2.13.9.tar.xz
+        sha256: a2c9ae7b770da34860050c309f903221c67830c86e4a7e760692b803df95143a
         x-checker-data:
           type: anitya
           project-id: 1783
           stable-only: true
+          versions:
+            "<": "2.14"
           url-template: https://download.gnome.org/sources/libxml2/$major.$minor/libxml2-$version.tar.xz
 
   - name: reaper
